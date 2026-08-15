@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+
+{% block title %}درخواست با موفقیت ثبت شد{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>✅ درخواست شما با موفقیت ثبت شد</h1>
+</div>
+
+<div class="container">
+    <div class="card" style="text-align: center; padding: 50px;">
+        <div style="font-size: 5rem; margin-bottom: 20px;">🎉</div>
+        
+        <h2 style="color: var(--success-color); margin-bottom: 20px;">سپاسگزاریم!</h2>
+        
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 30px; line-height: 1.8;">
+            درخواست سرویس {{ service_request.get_service_type_display }} شما با موفقیت ثبت شد.<br>
+            کارشناسان ما در اسرع وقت با شما تماس خواهند گرفت.
+        </p>
+        
+        <div style="background: #f0f9ff; padding: 25px; border-radius: 12px; text-align: right; margin-bottom: 30px;">
+            <h3 style="color: var(--primary-color); margin-bottom: 15px;">📋 خلاصه درخواست:</h3>
+            <div style="display: grid; gap: 10px;">
+                <p><strong>شماره درخواست:</strong> {{ service_request.id }}</p>
+                <p><strong>نوع سرویس:</strong> {{ service_request.get_service_type_display }}</p>
+                <p><strong>نام مشتری:</strong> {{ customer.first_name }} {{ customer.last_name }}</p>
+                <p><strong>شماره تلفن:</strong> {{ customer.phone_number }}</p>
+                {% if service_request.brand %}
+                <p><strong>برند دستگاه:</strong> {{ service_request.brand }}</p>
+                {% endif %}
+                {% if service_request.model %}
+                <p><strong>مدل دستگاه:</strong> {{ service_request.model }}</p>
+                {% endif %}
+                <p><strong>تاریخ ثبت:</strong> {{ service_request.created_at|date:"Y/m/d H:i" }}</p>
+            </div>
+        </div>
+        
+        {% if service_request.photos %}
+        <div style="margin-bottom: 30px;">
+            <h3 style="color: var(--text-primary); margin-bottom: 15px;">📷 عکس‌های ارسالی:</h3>
+            <div class="photo-preview">
+                {% for photo in service_request.photos %}
+                <div class="photo-item">
+                    <img src="{{ photo.url }}" alt="عکس دستگاه">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div style="background: #fef3c7; padding: 20px; border-radius: 8px; border-right: 4px solid var(--warning-color); margin-bottom: 30px;">
+            <p style="color: #92400e;">
+                <strong>توجه:</strong> لطفاً تا تماس کارشناسان ما صبر کنید. در صورت نیاز به اطلاعات بیشتر، با شماره پشتیبانی تماس بگیرید.
+            </p>
+        </div>
+        
+        <a href="/" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">
+            بازگشت به صفحه اصلی
+        </a>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© ۱۴۰۳ - خدمات پس از فروش</p>
+</footer>
+{% endblock %}

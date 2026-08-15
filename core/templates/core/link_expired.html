@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+
+{% block title %}لینک نامعتبر است{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>⚠️ لینک دسترسی نامعتبر است</h1>
+</div>
+
+<div class="container">
+    <div class="card" style="text-align: center; padding: 50px;">
+        <div style="font-size: 5rem; margin-bottom: 20px;">❌</div>
+        
+        <h2 style="color: var(--error-color); margin-bottom: 20px;">متأسفانه این لینک قابل استفاده نیست</h2>
+        
+        {% if reason == 'expired_or_invalid' %}
+        <div class="alert alert-warning" style="margin-bottom: 30px;">
+            <p style="font-size: 1.1rem;">این لینک منقضی شده یا دیگر معتبر نیست.</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">لینک‌های دسترسی فقط برای ۷ روز معتبر هستند.</p>
+        </div>
+        {% elif reason == 'max_uses_reached' %}
+        <div class="alert alert-warning" style="margin-bottom: 30px;">
+            <p style="font-size: 1.1rem;">تعداد استفاده از این لینک به پایان رسیده است.</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">هر لینک فقط ۵ بار قابل استفاده است.</p>
+        </div>
+        {% elif reason == 'access_denied' %}
+        <div class="alert alert-error" style="margin-bottom: 30px;">
+            <p style="font-size: 1.1rem;">دسترسی شما رد شد.</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">لطفاً از لینک جدیدی که برایتان ارسال شده استفاده کنید.</p>
+        </div>
+        {% endif %}
+        
+        <div style="background: #f0f9ff; padding: 25px; border-radius: 12px; text-align: right; margin-bottom: 30px;">
+            <h3 style="color: var(--primary-color); margin-bottom: 15px;">💡 راهنمایی:</h3>
+            <ul style="line-height: 2; color: var(--text-secondary);">
+                <li>اگر قبلاً از این دستگاه وارد شده‌اید، ممکن است نشست شما منقضی شده باشد.</li>
+                <li>برای دریافت لینک جدید با پشتیبانی تماس بگیرید.</li>
+                <li>لینک‌ها فقط برای دستگاهی که اولین بار استفاده شده معتبر هستند (مگر اینکه ظرفیت باقی مانده باشد).</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">
+                بازگشت به صفحه اصلی
+            </a>
+        </div>
+        
+        <p style="margin-top: 30px; color: var(--text-secondary); font-size: 0.9rem;">
+            در صورت نیاز به کمک با شماره پشتیبانی تماس بگیرید.<br>
+            <strong style="font-size: 1.2rem; color: var(--primary-color);">📞 ۰۲۱-۱۲۳۴۵۶۷۸</strong>
+        </p>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© ۱۴۰۳ - خدمات پس از فروش</p>
+</footer>
+{% endblock %}
