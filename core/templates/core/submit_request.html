@@ -1,0 +1,131 @@
+{% extends 'core/base.html' %}
+
+{% block title %}ثبت درخواست سرویس - {{ customer.first_name }} {{ customer.last_name }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📝 ثبت درخواست سرویس</h1>
+    <p>خوش آمدید، {{ customer.first_name }} {{ customer.last_name }}</p>
+</div>
+
+<div class="container">
+    <form method="post" enctype="multipart/form-data" id="serviceForm">
+        {% csrf_token %}
+        
+        <div class="card">
+            <h2 style="margin-bottom: 25px; color: var(--text-primary); border-bottom: 2px solid var(--border-color); padding-bottom: 15px;">
+                🔧 اطلاعات درخواست
+            </h2>
+            
+            <div class="form-group">
+                <label for="service_type">نوع سرویس مورد نیاز *</label>
+                <select name="service_type" id="service_type" class="form-control" required>
+                    <option value="">انتخاب کنید...</option>
+                    {% for value, label in service_types %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">توضیحات مشکل *</label>
+                <textarea name="description" id="description" class="form-control" placeholder="لطفاً مشکل دستگاه خود را به طور کامل توضیح دهید..." required></textarea>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="form-group">
+                    <label for="brand">برند دستگاه</label>
+                    <input type="text" name="brand" id="brand" class="form-control" placeholder="مثلاً: ال‌جی، سامسونگ، دوو...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="model">مدل دستگاه</label>
+                    <input type="text" name="model" id="model" class="form-control" placeholder="مثلاً: GR-B35F...">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="purchase_date">تاریخ خرید (اختیاری)</label>
+                <input type="text" name="purchase_date" id="purchase_date" class="form-control" placeholder="YYYY-MM-DD">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 style="margin-bottom: 25px; color: var(--text-primary); border-bottom: 2px solid var(--border-color); padding-bottom: 15px;">
+                📷 آپلود عکس‌ها
+            </h2>
+            
+            <div class="photo-upload" id="photoUploadArea">
+                <input type="file" name="photos" id="photos" multiple accept="image/*" style="display: none;" onchange="handleFiles(this.files)">
+                <div onclick="document.getElementById('photos').click()">
+                    <span style="font-size: 3rem;">📸</span>
+                    <p style="margin-top: 10px; color: var(--text-secondary);">برای انتخاب عکس کلیک کنید یا عکس‌ها را اینجا بکشید</p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 5px;">فرمت‌های مجاز: JPG, PNG, HEIC</p>
+                </div>
+            </div>
+            
+            <div class="photo-preview" id="photoPreview"></div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 400px; padding: 16px; font-size: 1.1rem;">
+                ✅ ثبت درخواست
+            </button>
+            <p style="margin-top: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                پس از ثبت، کارشناسان ما با شما تماس خواهند گرفت.
+            </p>
+        </div>
+    </form>
+</div>
+
+<footer class="footer">
+    <p>© ۱۴۰۳ - خدمات پس از فروش</p>
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedPhotos = [];
+
+function handleFiles(files) {
+    const preview = document.getElementById('photoPreview');
+    
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        
+        if (!file.type.startsWith('image/')) {
+            alert('فقط فایل‌های عکس مجاز هستند.');
+            continue;
+        }
+        
+        if (file.size > 5 * 1024 * 1024) {
+            alert('حجم هر عکس نباید بیشتر از ۵ مگابایت باشد.');
+            continue;
+        }
+        
+        selectedPhotos.push(file);
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const div = document.createElement('div');
+            div.className = 'photo-item';
+            div.innerHTML = `<img src="${e.target.result}" alt="عکس">`;
+            preview.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+document.getElementById('serviceForm').addEventListener('submit', function(e) {
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="loading"></span> در حال ثبت...';
+    
+    const formData = new FormData(this);
+    
+    for (let i = 0; i < selectedPhotos.length; i++) {
+        formData.append('photos', selectedPhotos[i]);
+    }
+});
+</script>
+{% endblock %}
